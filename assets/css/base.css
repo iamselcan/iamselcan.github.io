@@ -1,0 +1,263 @@
+/* =========================================================
+   Seljan Aliyeva: shared styles ("Lilac Scrapbook")
+   Colours, fonts, layout shell, nav, footer, buttons,
+   the photo "print" and the scroll-in photo drop.
+   ========================================================= */
+
+/* ---------- fonts (self-hosted, SIL Open Font License) ---------- */
+@font-face {
+  font-family: "Caveat";
+  src: url("../fonts/caveat-700-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("../fonts/nunito-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- design tokens ---------- */
+:root {
+  /* colour */
+  --paper: #f5f0fc;      /* page background: lavender paper */
+  --dot: #ddd0f0;        /* paper dot grid */
+  --ink: #3b2a57;        /* main text */
+  --ink-soft: #5c4a78;   /* body text, captions */
+  --violet: #6b4ba3;     /* buttons, focus ring */
+  --violet-deep: #4e3480;/* button edge */
+  --lilac: #b79ce0;      /* doodles, tape, underlines (decorative only) */
+  --blush: #f7d9e8;
+  --mint: #dcefe5;
+  --butter: #fbf0cf;
+  --white: #ffffff;
+
+  /* type */
+  --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* layout */
+  --page-max: 1180px;
+  --gutter: clamp(1rem, 4vw, 1.5rem);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --press: 160ms;
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--paper);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.3px);
+  background-size: 24px 24px;
+  overflow-x: hidden;
+}
+
+/* overflow-x: clip trims tape/doodles that poke past the screen edge
+   without creating a scroll box (body overflow-x above is the fallback) */
+main { flex: 1 0 auto; overflow-x: clip; }
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 20;
+  background: var(--white); color: var(--ink);
+  padding: .5rem 1rem; border-radius: 8px; font-weight: 700;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ---------- header / nav ---------- */
+.site-header { position: relative; z-index: 10; }
+
+.nav {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 1.1rem var(--gutter);
+  display: flex; align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+
+.brand {
+  margin-right: auto;
+  font-family: var(--hand); font-weight: 700; font-size: 2.1rem; line-height: 1;
+  text-decoration: none;
+}
+
+.nav-links {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; align-items: center; gap: 1.6rem;
+}
+.nav-links a { text-decoration: none; font-weight: 600; padding: .35rem 0; }
+.nav-links a[aria-current="page"] {
+  text-decoration: underline wavy var(--lilac) 2px;
+  text-underline-offset: 7px;
+}
+.nav-links .nav-github { display: inline-flex; padding: .35rem; }
+.nav-github-text { display: none; } /* shown as a word in the phone menu */
+
+.menu-btn {
+  display: none;
+  background: none; border: 0; color: var(--ink);
+  padding: .5rem; margin: -.5rem; cursor: pointer; border-radius: 8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-links a:not(.nav-github):hover {
+    text-decoration: underline wavy var(--lilac) 2px;
+    text-underline-offset: 7px;
+  }
+  .nav-github { transition: transform 200ms var(--ease-out); }
+  .nav-github:hover { transform: rotate(-8deg); }
+}
+
+/* phones: the links collapse behind a menu button (only when JS is on) */
+@media (max-width: 760px) {
+  .js .menu-btn { display: inline-flex; }
+  .js .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--white);
+    border-radius: 14px;
+    padding: .5rem;
+    box-shadow: 0 12px 30px -14px rgba(59, 42, 87, .35);
+  }
+  .js .nav-links.is-open { display: flex; }
+  .js .nav-links a { display: flex; align-items: center; gap: .5rem; padding: .7rem .75rem; border-radius: 8px; }
+  .js .nav-links .nav-github { padding: .7rem .75rem; }
+  .nav-github-text { display: inline; }
+
+  /* without JS the links simply wrap under the name */
+  .nav-links { flex-wrap: wrap; gap: .25rem 1.1rem; }
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-block;
+  font: inherit; font-weight: 700; text-decoration: none;
+  background: var(--violet); color: var(--white);
+  padding: .9rem 1.7rem; border: 0; border-radius: 999px;
+  box-shadow: 0 6px 0 -1px var(--violet-deep);
+  cursor: pointer;
+  transition: transform var(--press) var(--ease-out), box-shadow var(--press) var(--ease-out);
+}
+.btn:active { transform: translateY(3px) scale(.98); box-shadow: 0 3px 0 -1px var(--violet-deep); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 -1px var(--violet-deep); }
+  .btn:hover:active { transform: translateY(3px) scale(.98); box-shadow: 0 3px 0 -1px var(--violet-deep); }
+}
+
+/* ---------- photo "print" (instant-photo style with washi tape) ---------- */
+.print {
+  --tilt: -3deg;
+  position: relative;
+  margin: 0;
+  background: var(--white);
+  padding: 14px 14px 0;
+  box-shadow: 0 1px 2px rgba(59, 42, 87, .08), 0 18px 40px -12px rgba(59, 42, 87, .28);
+  transform: rotate(var(--tilt));
+}
+.print img { width: 100%; }
+.print figcaption {
+  font-family: var(--hand); font-weight: 700; font-size: 1.55rem; line-height: 1.2;
+  text-align: center; color: var(--ink-soft);
+  padding: .55rem .5rem .8rem;
+}
+.print::before, .print::after {
+  content: ""; position: absolute; width: 110px; height: 30px;
+  background: repeating-linear-gradient(135deg, rgba(183,156,224,.75) 0 8px, rgba(247,217,232,.75) 8px 16px);
+  pointer-events: none;
+}
+.print::before { top: -14px; left: -26px; transform: rotate(-32deg); }
+.print::after  { top: -12px; right: -30px; transform: rotate(28deg); }
+
+@media (hover: hover) and (pointer: fine) {
+  .print { transition: transform 300ms var(--ease-out); }
+  .print:hover { transform: rotate(calc(var(--tilt) + 2deg)) translateY(-4px); }
+}
+
+/* ---------- scroll-in photo drop ----------
+   Each photo "lands" on the page once, when it scrolls into view
+   (main.js adds .is-landed). Transform + opacity only, so nothing shifts.
+   No JS or reduced motion: photos are simply visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .drop:not(.is-landed) { opacity: 0; }
+  .js .drop.is-landed {
+    animation: land 820ms var(--ease-out) backwards;
+    animation-delay: var(--land-delay, 0ms);
+  }
+}
+@keyframes land {
+  0%   { opacity: 0; transform: translateY(-40px) rotate(calc(var(--tilt) - 6deg)); }
+  55%  { opacity: 1; transform: translateY(3px)   rotate(calc(var(--tilt) + .8deg)); }
+  100% { opacity: 1; transform: translateY(0)     rotate(var(--tilt)); }
+}
+
+/* ---------- doodles (decoration only) ---------- */
+.doodle {
+  position: absolute; pointer-events: none;
+  fill: none; stroke: var(--lilac); stroke-width: 2.2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ---------- footer ---------- */
+.site-footer {
+  flex-shrink: 0;
+  background: var(--white);
+  border-top: 2px dashed var(--lilac);
+}
+.footer-inner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 1.75rem var(--gutter);
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 2rem;
+}
+.footer-inner p { margin: 0; }
+.footer-name { font-family: var(--hand); font-weight: 700; font-size: 1.8rem; line-height: 1; }
+.footer-links {
+  list-style: none; margin: 0 0 0 auto; padding: 0;
+  display: flex; flex-wrap: wrap; gap: .5rem 1.5rem;
+}
+.footer-links a { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; }
+.soon { color: var(--ink-soft); }
+
+@media (max-width: 760px) {
+  .footer-links { margin-left: 0; flex-direction: column; gap: .35rem; }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  /* keep colour/press feedback, drop the lifting and spinning */
+  .print:hover { transform: rotate(var(--tilt)); }
+  .btn:hover, .nav-github:hover { transform: none; }
+}
