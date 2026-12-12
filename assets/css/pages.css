@@ -340,3 +340,15 @@ html:not(.js) .projects-note { visibility: hidden; } /* only true when the in-pa
   .project-card:hover { transform: none; }
 }
 
+/* =========================================================
+   Journey (coming soon)
+   ========================================================= */
+.journey-soon {
+  position: relative;
+  padding-top: clamp(3rem, 8vw, 6rem); padding-bottom: 5rem;
+  display: grid; justify-items: start; align-content: start; gap: 1.25rem;
+}
+.journey-soon p { margin: 0; max-width: 48ch; color: var(--ink-soft); font-size: 1.15rem; }
+.journey-path { position: relative; width: min(100%, 560px); height: auto; margin-top: 1rem; overflow: visible; }
+.journey-path path { fill: none; stroke: var(--lilac); stroke-width: 2.5; stroke-dasharray: 2 10; stroke-linecap: round; }
+.journey-path circle { fill: var(--white); stroke: var(--violet); stroke-width: 2.5; }
