@@ -244,3 +244,99 @@
   .saturn figcaption { text-align: left; }
 }
 
+/* =========================================================
+   Projects
+   ========================================================= */
+.projects { padding-top: 2.5rem; padding-bottom: 5rem; }
+.projects-note { margin: 0 0 3rem; color: var(--ink-soft); }
+html:not(.js) .projects-note { visibility: hidden; } /* only true when the in-page player works */
+
+.project-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.project-card {
+  position: relative;
+  background: var(--white);
+  border-radius: 18px;
+  padding: 12px 12px 0;
+  box-shadow: 0 1px 2px rgba(59, 42, 87, .08), 0 14px 30px -16px rgba(59, 42, 87, .3);
+}
+/* a strip of washi tape holds each card to the page */
+.project-card::before {
+  content: ""; position: absolute; z-index: 2; top: -13px; left: 50%;
+  width: 96px; height: 28px; transform: translateX(-50%) rotate(-4deg);
+  background: repeating-linear-gradient(135deg, rgba(183,156,224,.75) 0 8px, rgba(247,217,232,.75) 8px 16px);
+  pointer-events: none;
+}
+/* a deeper shadow that fades in on hover (opacity only, cheap to animate) */
+.project-card::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  box-shadow: 0 26px 44px -18px rgba(59, 42, 87, .45);
+  opacity: 0;
+}
+.project-grid li:nth-child(2) .project-card::before { transform: translateX(-50%) rotate(3deg); }
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card { transition: transform 260ms var(--ease-out); }
+  .project-card::after { transition: opacity 260ms var(--ease-out); }
+  .project-card:hover { transform: translateY(-6px); }
+  .project-card:hover::after { opacity: 1; }
+}
+
+/* the video area: 16:9 thumbnail, then the player in the same box */
+.video {
+  position: relative; aspect-ratio: 16 / 9;
+  border-radius: 10px; overflow: hidden;
+  background: var(--ink);
+}
+.video-link {
+  display: block; width: 100%; height: 100%;
+  padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--white); text-decoration: none; font: inherit;
+}
+.video-link img { width: 100%; height: 100%; object-fit: cover; }
+.video-link:focus-visible { outline: 4px solid var(--violet); outline-offset: -4px; border-radius: 10px; }
+.video-link:focus-visible .play-badge { background: var(--violet); box-shadow: 0 0 0 3px var(--white); }
+.play-badge {
+  position: absolute; left: 50%; top: 50%;
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .6rem 1.1rem .6rem .8rem;
+  border-radius: 999px;
+  background: rgba(59, 42, 87, .82);
+  font-weight: 700; font-size: .95rem; white-space: nowrap;
+  transform: translate(-50%, -50%);
+  transition: transform 160ms var(--ease-out);
+}
+.play-badge svg { width: 22px; height: 22px; fill: currentColor; }
+.video-link:active .play-badge { transform: translate(-50%, -50%) scale(.96); }
+@media (hover: hover) and (pointer: fine) {
+  .play-badge { transition: transform 160ms var(--ease-out), background-color 200ms ease; }
+  .video-link:hover .play-badge { background: var(--violet); }
+}
+.video-frame {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .video-frame { animation: fade 300ms ease both; }
+}
+@keyframes fade { from { opacity: 0; } }
+
+.card-body { padding: 1.1rem .6rem 1.4rem; }
+.card-title {
+  font-family: var(--hand); font-weight: 700;
+  font-size: 1.85rem; line-height: 1.1;
+  margin: 0 0 .6rem;
+}
+.card-body p { margin: 0; color: var(--ink-soft); }
+
+@media (max-width: 1000px) {
+  .project-grid { grid-template-columns: minmax(0, 1fr); max-width: 620px; margin: 0 auto; gap: 2.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-card:hover { transform: none; }
+}
+
