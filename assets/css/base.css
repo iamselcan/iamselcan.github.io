@@ -188,6 +188,7 @@ a { color: inherit; }
   transform: rotate(var(--tilt));
 }
 .print img { width: 100%; }
+.print--bare { padding-bottom: 14px; } /* a print without a caption: even white border */
 .print figcaption {
   font-family: var(--hand); font-weight: 700; font-size: 1.55rem; line-height: 1.2;
   text-align: center; color: var(--ink-soft);
