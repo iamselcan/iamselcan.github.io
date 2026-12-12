@@ -250,19 +250,6 @@ a { color: inherit; }
   margin: 0 0 1rem;
 }
 
-/* ---------- placeholder (text Seljan will write later) ---------- */
-.placeholder {
-  max-width: 60ch;
-  margin: 1rem 0 0;
-  padding: .85rem 1.1rem;
-  border: 2px dashed var(--violet);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, .6);
-  color: var(--ink);
-  font-style: italic;
-}
-.placeholder strong { font-style: normal; color: var(--violet); }
-
 /* ---------- doodles (decoration only) ---------- */
 .doodle {
   position: absolute; pointer-events: none;
