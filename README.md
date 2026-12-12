@@ -32,6 +32,8 @@ Built with plain HTML, CSS and JavaScript only: no frameworks, no build step. It
 ├── about.html
 ├── projects.html
 ├── journey.html
+├── docs/
+│   └── ai-chat-full.md    my full Claude Code conversation for this project
 ├── game/                  My Journey game, shown inside journey.html
 │   ├── index.html
 │   ├── game.css
@@ -47,6 +49,7 @@ Built with plain HTML, CSS and JavaScript only: no frameworks, no build step. It
     │   ├── childhood.jpg
     │   ├── favicon.svg
     │   ├── graduation.jpg, graduation-640.jpg
+    │   ├── interests.jpg, interests-600.jpg
     │   ├── saturn.jpg, saturn-800.jpg
     │   ├── theatre.jpg, theatre-600.jpg
     │   └── projects/
@@ -67,6 +70,10 @@ python -m http.server 8000
 ```
 
 Then open http://localhost:8000/ in a browser. Using a local server instead of opening the files directly makes the game frame and videos behave as they do on GitHub Pages.
+
+## AI chat log
+
+[`docs/ai-chat-full.md`](docs/ai-chat-full.md) has my full Claude Code conversation for this project, every session in time order. It contains my messages and Claude's replies word for word. Tool calls and hidden reasoning are left out, email addresses are removed and personal folder paths are shortened.
 
 ## Credits
 
