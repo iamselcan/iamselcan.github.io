@@ -90,8 +90,10 @@ body {
   z-index: 25;
   pointer-events: none;
 }
-.washi-tl { top: 8px; left: -16px; transform: rotate(-32deg); }
-.washi-tr { top: 8px; right: -16px; transform: rotate(32deg); }
+/* integration: moved further into the corners (was top 8px, left/right -16px)
+   so the tape no longer covers the "My Journey" badge or the memory counter */
+.washi-tl { top: -7px; left: -33px; transform: rotate(-32deg); }
+.washi-tr { top: -7px; right: -33px; transform: rotate(32deg); }
 
 /* ==========================================================================
    TOP HUD: TITLE, SCENE INDICATOR & MEMORIES COUNTER
@@ -423,6 +425,8 @@ canvas#storyCanvas {
 
 /* Small phone adjustments (320px+) */
 @media (max-width: 420px) {
+  .washi-tl { top: -10px; left: -38px; } /* integration: the HUD padding is smaller here */
+  .washi-tr { top: -10px; right: -38px; }
   .hud-bar {
     padding: 10px 12px;
   }
