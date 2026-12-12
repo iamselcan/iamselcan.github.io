@@ -204,10 +204,8 @@
 .i-butter { background: var(--butter); }
 .i-lilac  { background: #e6dbf8; }
 .i-sky    { background: #dbe8fb; }
-/* acting is the one the theatre photo belongs to */
-.interest-list .is-linked { box-shadow: 0 0 0 2px var(--violet), 0 2px 0 rgba(59, 42, 87, .12); }
-.theatre-photo { justify-self: center; width: min(100%, 380px); }
-.theatre-photo img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
+.interests-photo { justify-self: center; width: min(100%, 380px); }
+.interests-photo img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
 
 /* My Future Goals: a lined note card */
 .note-card {
@@ -235,7 +233,7 @@
   .cosmos-inner { grid-template-columns: 1fr; }
   .childhood-photo { width: min(72vw, 300px); }
   .education-photo { width: min(82vw, 360px); }
-  .theatre-photo { width: min(78vw, 320px); }
+  .interests-photo { width: min(78vw, 320px); }
   .warm-rocket { display: none; }
   .about-star { right: 6%; top: 1.5rem; width: 34px; }
   .saturn figcaption { text-align: left; }
