@@ -26,8 +26,8 @@
     });
   }
 
-  /* ---------- 2. photo drop ---------- */
-  var photos = document.querySelectorAll('.drop');
+  /* ---------- 2. photo drop (.drop) and gentle rise (.rise) ---------- */
+  var photos = document.querySelectorAll('.drop, .rise');
   if (!photos.length) return;
 
   function land(el, delay) {

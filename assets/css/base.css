@@ -223,6 +223,46 @@ a { color: inherit; }
   100% { opacity: 1; transform: translateY(0)     rotate(var(--tilt)); }
 }
 
+/* gentle rise for non-photo visuals (e.g. Saturn): fade up once in view */
+@media (prefers-reduced-motion: no-preference) {
+  .js .rise:not(.is-landed) { opacity: 0; }
+  .js .rise.is-landed { animation: rise 1100ms var(--ease-out) backwards; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px) scale(.97); }
+}
+
+/* ---------- page container + headings ---------- */
+.wrap {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+.page-title {
+  font-family: var(--hand); font-weight: 700;
+  font-size: clamp(3rem, 7vw, 5rem); line-height: 1;
+  margin: 0 0 1rem;
+}
+.section-title {
+  font-family: var(--hand); font-weight: 700;
+  font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1.05;
+  margin: 0 0 1rem;
+}
+
+/* ---------- placeholder (text Seljan will write later) ---------- */
+.placeholder {
+  max-width: 60ch;
+  margin: 1rem 0 0;
+  padding: .85rem 1.1rem;
+  border: 2px dashed var(--violet);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .6);
+  color: var(--ink);
+  font-style: italic;
+}
+.placeholder strong { font-style: normal; color: var(--violet); }
+
 /* ---------- doodles (decoration only) ---------- */
 .doodle {
   position: absolute; pointer-events: none;
