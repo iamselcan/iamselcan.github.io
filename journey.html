@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Seljan Aliyeva | My Journey</title>
-  <meta name="description" content="My Journey: Seljan Aliyeva's life path as a small interactive story. Coming soon.">
+  <meta name="description" content="My Journey: Seljan Aliyeva's life path as a small interactive game: six scenes, six memories.">
   <meta name="theme-color" content="#f5f0fc">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/caveat-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,15 +37,69 @@
     </nav>
   </header>
 
-  <!-- TEMPORARY: replaced by the interactive journey game in M4 -->
-  <main id="main" class="wrap journey-soon">
-    <h1 class="page-title">My Journey</h1>
-    <p>Coming soon: my life path as a small interactive story, from childhood to the robotics lab.</p>
-    <svg class="journey-path" viewBox="0 0 560 120" aria-hidden="true">
-      <path d="M20 90C90 20 150 20 200 70s120 40 170-10 110-30 170 10"/>
-      <circle cx="20" cy="90" r="8"/><circle cx="200" cy="70" r="8"/><circle cx="370" cy="60" r="8"/><circle cx="540" cy="70" r="8"/>
-    </svg>
-    <a class="btn" href="about.html">Read About Me</a>
+  <main id="main" class="journey">
+    <div class="wrap journey-intro">
+      <h1 class="page-title">My Journey</h1>
+      <p class="journey-lead">My life path as a small game. Walk with me through six scenes, from my childhood to the robotics lab, and collect one memory in each.</p>
+      <svg class="doodle journey-star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l4 11 12 1-9 8 3 12-10-7-10 7 3-12-9-8 12-1z"/></svg>
+    </div>
+
+    <!-- The game (needs JavaScript). Without JS it stays hidden and the story list below is the page. -->
+    <section class="wrap journey-game" aria-labelledby="game-title">
+      <h2 id="game-title" class="sr-only">Play My Journey</h2>
+      <p class="journey-howto">Click or tap the game, then walk with <kbd>&larr;</kbd> <kbd>&rarr;</kbd> and collect with <kbd>Space</kbd> or <kbd>Enter</kbd>. On a phone, use the buttons under the picture. Press <kbd>Tab</kbd> to leave the game.</p>
+      <div class="journey-frame">
+        <iframe src="game/index.html"
+                title="My Journey game: walk Seljan through six scenes and collect a memory in each"></iframe>
+      </div>
+      <p class="journey-credit">Game made with Google Gemini (Canvas). <a href="#story">Read the story as text</a></p>
+    </section>
+
+    <section id="story" class="wrap journey-story" aria-labelledby="story-title">
+      <h2 id="story-title" class="section-title">The story, scene by scene</h2>
+      <noscript><p class="journey-noscript">The game needs JavaScript, so here is my journey as a list.</p></noscript>
+      <ol class="story-list">
+        <li class="story-card">
+          <p class="story-num" aria-hidden="true">1</p>
+          <h3>Childhood</h3>
+          <p class="story-memory">Memory: a glowing star</p>
+          <p>Since childhood, I have been fascinated by space, planets, and the universe. One of my dreams was to become an astronaut.</p>
+        </li>
+        <li class="story-card">
+          <p class="story-num" aria-hidden="true">2</p>
+          <h3>Growing Up</h3>
+          <p class="story-memory">Memory: a paintbrush and a microphone</p>
+          <p>I have always enjoyed creative activities such as singing, dancing, drawing, and acting.</p>
+        </li>
+        <li class="story-card">
+          <p class="story-num" aria-hidden="true">3</p>
+          <h3>ADA School</h3>
+          <p class="story-memory">Memory: a notebook</p>
+          <p>My school years at ADA School (2024–2026): I sang and danced at school events and took part in acting and art festivals.</p>
+        </li>
+        <li class="story-card">
+          <p class="story-num" aria-hidden="true">4</p>
+          <h3>Graduation</h3>
+          <p class="story-memory">Memory: a diploma with a ribbon</p>
+          <p>I graduated from ADA School — the first big milestone of my education.</p>
+        </li>
+        <li class="story-card">
+          <p class="story-num" aria-hidden="true">5</p>
+          <h3>ADA University</h3>
+          <p class="story-memory">Memory: a laptop showing &lt;/&gt;</p>
+          <p>I continued my academic journey at ADA University, where I study Computer Science.</p>
+        </li>
+        <li class="story-card">
+          <p class="story-num" aria-hidden="true">6</p>
+          <h3>Robotics Lab</h3>
+          <p class="story-memory">Memory: a color-sensor chip</p>
+          <p>For my SITE 1101 Robotics project, my team and I designed and programmed a LEGO EV3 robot that follows a black line using a color sensor.</p>
+        </li>
+      </ol>
+      <div class="story-end">
+        <a class="btn" href="projects.html">See My Projects</a>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
